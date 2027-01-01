@@ -25,7 +25,7 @@ case $CHOICE in
     4)
         echo ""
         echo "Downloading MP3 audio to Downloads..."
-        yt-dlp -x --audio-format mp3 -P ~/storage/downloads "$URL"
+        yt-dlp -4 -x --audio-format mp3 -P ~/storage/downloads "$URL"
         exit 0
         ;;
     *)
@@ -34,9 +34,18 @@ case $CHOICE in
         ;;
 esac
 
+# Use aria2c if installed for multi-connection speed boost
+SPEED_ARGS=()
+if command -v aria2c >/dev/null 2>&1; then
+    echo ""
+    echo "aria2c detected: enabling 8x parallel download acceleration..."
+    SPEED_ARGS=(--downloader aria2c --downloader-args "aria2c:-x 8 -s 8 -k 1M")
+fi
+
 echo ""
 echo "Downloading video + English subtitles to Downloads..."
-yt-dlp -f "$FORMAT" \
+yt-dlp -4 -f "$FORMAT" \
+  "${SPEED_ARGS[@]}" \
   --write-subs --write-auto-subs --sub-lang en \
   --convert-subs srt --embed-subs \
   --merge-output-format mp4 \
