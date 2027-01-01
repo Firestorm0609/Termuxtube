@@ -4,6 +4,7 @@ A lightweight Termux helper for saving YouTube videos and movies with English su
 
 ## Highlights
 
+- **Faster Downloads (`aria2`):** Splits downloads across 8 parallel connections to maximize speed on mobile data.
 - **Universal TV Playback:** Combines H.264 video (`avc1`) and AAC audio (`m4a`) into `.mp4` so files play cleanly on Smart TVs and USB drives.
 - **Built-in Subtitles:** Fetches English captions, converts them to `.srt`, and embeds them inside the video container.
 - **Simple Quality Picker:** Lets you select `1080p`, `720p`, `480p`, or `MP3` audio from a numbered prompt.
@@ -29,13 +30,13 @@ termux-setup-storage
 ### 2. Install Required Packages
 ```bash
 pkg update && pkg upgrade -y
-pkg install python ffmpeg curl -y
+pkg install python ffmpeg aria2 curl -y
 pip install -U yt-dlp
 ```
 
 ### 3. Add the `youtube` Command
 ```bash
-curl -sL https://githubusercontent.com -o \(PREFIX/bin/youtube && chmod +x\)PREFIX/bin/youtube
+curl -sL https://githubusercontent.com -o $PREFIX/bin/youtube && chmod +x $PREFIX/bin/youtube
 ```
 
 ---
